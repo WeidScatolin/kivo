@@ -9,50 +9,65 @@
 <meta property="og:description" content="Soluções digitais feitas sob medida para pequenas empresas de Sorocaba e região.">
 <meta property="og:type" content="website">
 <style>
-  :root { --bg:#f6f4ee; --ink:#1b2a41; --muted:#5b6678; --line:#e1ddd1; --card:#ffffff; --gold:#b08d57; }
+  :root { --bg:#f6f4ee; --ink:#1b2a41; --muted:#5b6678; --line:#e1ddd1; --card:#ffffff; --gold:#b08d57; --soft:#efece3; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#10161f; --ink:#eef0f3; --muted:#a2acba; --line:#263040; --card:#171f2b; --gold:#c9a56d; }
+    :root { --bg:#10161f; --ink:#eef0f3; --muted:#a2acba; --line:#263040; --card:#171f2b; --gold:#c9a56d; --soft:#141c27; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color:inherit; }
-  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
-  header { padding:28px 0 8px; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 20px; }
+  header { padding:26px 0 0; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   .logo { font-weight:600; letter-spacing:.32em; font-size:1.15rem; text-decoration:none; }
   .logo::after { content:""; display:block; width:34px; height:2px; background:var(--gold); margin-top:6px; }
-  .hero { padding:56px 0 40px; }
-  h1 { font-size:clamp(1.9rem, 5vw, 2.8rem); line-height:1.15; margin:0 0 16px; font-weight:600; letter-spacing:-.01em; }
-  .lead { color:var(--muted); font-size:1.12rem; max-width:620px; margin:0 0 28px; }
+  nav a { text-decoration:none; color:var(--muted); font-size:.94rem; margin-left:18px; }
+  nav a:hover { color:var(--ink); }
+  .hero { padding:64px 0 44px; }
+  .eyebrow { color:var(--gold); font-weight:600; letter-spacing:.14em; font-size:.78rem; text-transform:uppercase; margin:0 0 14px; }
+  h1 { font-size:clamp(2rem, 5.4vw, 3rem); line-height:1.12; margin:0 0 18px; font-weight:600; letter-spacing:-.015em; max-width:760px; }
+  .lead { color:var(--muted); font-size:1.12rem; max-width:640px; margin:0 0 26px; }
   .btn { display:inline-block; background:var(--ink); color:var(--bg); padding:14px 24px; border-radius:10px; text-decoration:none; font-weight:600; }
-  .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--ink); margin-left:10px; }
-  section { padding:36px 0; border-top:1px solid var(--line); }
-  h2 { font-size:1.35rem; margin:0 0 6px; font-weight:600; }
-  .sub { color:var(--muted); margin:0 0 22px; }
-  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .strip { display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:34px; color:var(--muted); font-size:.93rem; }
+  .strip span::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--gold); margin-right:9px; vertical-align:middle; }
+  section { padding:44px 0; border-top:1px solid var(--line); }
+  h2 { font-size:1.45rem; margin:0 0 6px; font-weight:600; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 24px; max-width:640px; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
   .card h3 { margin:0 0 6px; font-size:1.05rem; font-weight:600; }
   .card p { margin:0; color:var(--muted); font-size:.96rem; }
-  .card a.link { display:inline-block; margin-top:12px; color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:4px; }
-  .tag { display:inline-block; font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; font-weight:600; }
-  ol.steps { margin:0; padding:0; list-style:none; display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); counter-reset:s; }
-  ol.steps li { counter-increment:s; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
-  ol.steps li::before { content:counter(s); display:block; font-weight:600; color:var(--gold); font-size:1.4rem; margin-bottom:4px; }
+  .card a.link { display:inline-block; margin-top:14px; font-weight:600; text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:4px; }
+  .tag { display:inline-block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; font-weight:600; }
+  .for { display:flex; flex-wrap:wrap; gap:10px; }
+  .for span { background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:9px 18px; font-size:.96rem; }
+  ol.steps { margin:0; padding:0; list-style:none; display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); counter-reset:s; }
+  ol.steps li { counter-increment:s; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  ol.steps li::before { content:counter(s); display:block; font-weight:600; color:var(--gold); font-size:1.5rem; margin-bottom:4px; }
   ol.steps b { display:block; margin-bottom:4px; }
   ol.steps span { color:var(--muted); font-size:.96rem; }
-  footer { padding:34px 0 48px; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
-  @media (max-width:520px) { .btn.ghost { margin:12px 0 0; } }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { margin:10px 0 0; color:var(--muted); font-size:.97rem; }
+  footer { padding:34px 0 52px; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  @media (max-width:560px) { nav { display:none; } .hero { padding-top:44px; } }
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#">KIVO</a></div></header>
+<header><div class="wrap">
+  <a class="logo" href="#">KIVO</a>
+  <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#exemplos">Exemplos</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+</div></header>
 
 <main class="wrap">
   <div class="hero">
+    <p class="eyebrow">Sorocaba e região</p>
     <h1>Sites, cardápios e atendimento no WhatsApp, feitos sob medida para o seu negócio.</h1>
-    <p class="lead">Ajudamos pequenas empresas de Sorocaba e região a vender mais e atender melhor, sem complicação. Cada projeto é desenvolvido para a realidade do cliente, não é pacote pronto.</p>
-    <a class="btn" href="https://wa.me/5515992369492?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Kivo%20e%20quero%20conversar." rel="noopener">Falar no WhatsApp</a>
-    <a class="btn ghost" href="#exemplos">Ver exemplos</a>
+    <p class="lead">Ajudamos pequenas empresas a vender mais e atender melhor, sem complicação. Cada projeto é desenvolvido para a realidade do cliente, não é pacote pronto.</p>
+    <a class="btn" href="#exemplos">Ver exemplos</a>
+    <div class="strip"><span>Feito sob medida</span><span>Você aprova antes de ir ao ar</span><span>Suporte depois da entrega</span></div>
   </div>
 
   <section id="servicos">
@@ -66,6 +81,12 @@
     </div>
   </section>
 
+  <section id="para-quem">
+    <h2>Para quem é</h2>
+    <p class="sub">Negócios que já vendem e atendem pelo WhatsApp e querem fazer isso com menos trabalho.</p>
+    <div class="for"><span>Lanchonetes e hamburguerias</span><span>Pizzarias e açaíterias</span><span>Clínicas e consultórios</span><span>Estética e fisioterapia</span><span>Lojas de roupa e boutiques</span><span>Comércio local</span></div>
+  </section>
+
   <section id="exemplos">
     <h2>Exemplos</h2>
     <p class="sub">Demonstrações de como pode ficar. Os itens, preços e horários são fictícios.</p>
@@ -76,7 +97,7 @@
   </section>
 
   <section id="como">
-    <h2>Como trabalhamos</h2>
+    <h2>Como funciona</h2>
     <p class="sub">Simples, e sem surpresa no meio do caminho.</p>
     <ol class="steps">
       <li><b>Conversa</b><span>Você conta como o seu negócio funciona hoje e o que está atrapalhando.</span></li>
@@ -85,13 +106,17 @@
     </ol>
   </section>
 
-  <section id="contato">
-    <h2>Vamos conversar?</h2>
-    <p class="sub">Atendemos Sorocaba, Votorantim e região. Respondemos pelo WhatsApp.</p>
-    <a class="btn" href="https://wa.me/5515992369492?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Kivo%20e%20quero%20conversar." rel="noopener">Chamar no WhatsApp</a>
+  <section id="duvidas">
+    <h2>Dúvidas comuns</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>Preciso ter site ou redes sociais?</summary><p>Não. Começamos do que você já tem, mesmo que seja só o Instagram ou o WhatsApp.</p></details>
+    <details><summary>Preciso entender de tecnologia?</summary><p>Não. A gente cuida da parte técnica e explica tudo de forma simples.</p></details>
+    <details><summary>Serve para o meu tipo de negócio?</summary><p>Trabalhamos com alimentação, saúde, estética e moda. Se o seu é outro, conte o seu caso na conversa e dizemos com sinceridade se podemos ajudar.</p></details>
+    <details><summary>Quanto tempo leva e quanto custa?</summary><p>Depende do projeto. Antes de começar, combinamos prazo e valor com você, por escrito.</p></details>
+    <details><summary>E depois que entrar no ar?</summary><p>Continuamos por perto para ajustar o que for preciso.</p></details>
   </section>
 </main>
 
-<footer><div class="wrap">Kivo · Sorocaba, SP</div></footer>
+<footer><div class="wrap"><span>Kivo · Sorocaba, SP</span><span>Falamos com negócios da região pelo WhatsApp.</span></div></footer>
 </body>
 </html>
